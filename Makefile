@@ -31,7 +31,6 @@ help:
 	@echo "  make test-cov       Run tests with coverage report"
 	@echo "  make lint           Check code style (ruff)"
 	@echo "  make clean          Remove __pycache__ and output files"
-	@echo "  make cost           Estimate cost for one full pipeline run"
 	@echo ""
 
 # ── Setup ──────────────────────────────────────────────────────────────────────
@@ -133,23 +132,7 @@ format:
 	ruff format .
 
 # ── Utilities ──────────────────────────────────────────────────────────────────
-.PHONY: cost clean
-cost:
-	@echo ""
-	@echo "  Estimated cost per pipeline run (April 2025 pricing):"
-	@echo "  ──────────────────────────────────────────────────────"
-	@echo "  parse_job      Gemini 2.5 Flash   ~\$$0.0002"
-	@echo "  score_fit      Claude Sonnet       ~\$$0.009"
-	@echo "  skill_gap      Gemini 2.5 Flash   ~\$$0.0003"
-	@echo "  tailor_cv      Claude Sonnet       ~\$$0.015"
-	@echo "  cover_letter   Claude Sonnet       ~\$$0.004"
-	@echo "  interview_prep Gemini 2.5 Flash   ~\$$0.001"
-	@echo "  ──────────────────────────────────────────────────────"
-	@echo "  Apply verdict  (all 6 steps)       ~\$$0.030"
-	@echo "  Skip verdict   (parse+score+gaps)  ~\$$0.010"
-	@echo ""
-	@echo "  100 applications (mix of Apply/Skip) ≈ \$$2.50"
-	@echo ""
+.PHONY: clean
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true

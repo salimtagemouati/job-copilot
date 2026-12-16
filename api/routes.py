@@ -7,22 +7,29 @@ Useful for building a web UI or integrating with other tools later.
 Start server: uvicorn api.routes:app --reload --port 8000
 """
 
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from fastapi import FastAPI, HTTPException, BackgroundTasks
-from fastapi import Depends
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from secrets import compare_digest
-from pydantic import BaseModel
 from typing import Optional
 
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from pydantic import BaseModel
+
 from models.schemas import (
-    Market, ParsedJob, FitScore, SkillGap,
-    TailoredCV, CoverLetter, InterviewPrep, CopilotResult, Verdict,
+    CoverLetter,
+    FitScore,
+    InterviewPrep,
+    Market,
+    ParsedJob,
+    SkillGap,
+    TailoredCV,
+    Verdict,
 )
-from tracker.db import init_db, list_applications, update_status, get_stats, export_csv
+from tracker.db import export_csv, get_stats, init_db, list_applications, update_status
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -152,10 +159,10 @@ def analyze(req: AnalyzeRequest):
 
     if req.generate_docs and score.verdict in (Verdict.apply.value, Verdict.maybe.value):
         try:
-            from cv_generator.tailor import tailor_cv
             from cover_letter.generator import generate_cover_letter
-            from interview_prep.generator import generate_interview_prep
             from cv_generator.pdf_export import export_pdf
+            from cv_generator.tailor import tailor_cv
+            from interview_prep.generator import generate_interview_prep
 
             cv = tailor_cv(job)
             cover = generate_cover_letter(job, cv, score)

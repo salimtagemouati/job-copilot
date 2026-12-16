@@ -6,18 +6,20 @@ Tells Salim exactly what to learn to close the gap.
 Resources must be specific (course name, not "take a course").
 """
 
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import json
 import re
 from pathlib import Path
+
 from jinja2 import Environment, FileSystemLoader
 
-from models.schemas import ParsedJob, FitScore, SkillGap
-from utils.llm import call_llm, LLMFailureException
 from config import settings
+from models.schemas import FitScore, ParsedJob, SkillGap
+from utils.llm import call_llm
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -149,7 +151,7 @@ if __name__ == "__main__":
         print(f"  Priority: {gap.learning_priority}")
         print(f"  Effort: {gap.estimated_effort}")
         print(f"  Impact: {gap.score_impact}")
-        print(f"  Resources:")
+        print("  Resources:")
         for r in gap.resources:
             print(f"    - {r}")
     except Exception as e:

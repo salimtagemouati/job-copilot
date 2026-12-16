@@ -6,20 +6,22 @@ Confident, technical, direct tone.
 Never uses forbidden phrases. Names company + role in first sentence.
 """
 
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import json
 import re
 from pathlib import Path
+
 from jinja2 import Environment, FileSystemLoader
 
-from models.schemas import ParsedJob, FitScore, TailoredCV, CoverLetter
-from utils.llm import call_llm, LLMFailureException
 from config import settings
-from utils.validators import count_words
+from models.schemas import CoverLetter, FitScore, ParsedJob, TailoredCV
+from utils.llm import LLMFailureException, call_llm
 from utils.logger import get_logger
+from utils.validators import count_words
 
 logger = get_logger(__name__)
 

@@ -21,7 +21,7 @@ Cost reference (per 1M tokens):
 import json
 import re
 import time
-from typing import TypeVar, Type
+from typing import Type, TypeVar
 
 import anthropic
 from google import genai as google_genai
@@ -50,14 +50,14 @@ _gemini_client: google_genai.Client | None = None
 def _get_anthropic() -> anthropic.Anthropic:
     global _anthropic_client
     if _anthropic_client is None:
-        _anthropic_client = anthropic.Anthropic(api_key=settings.anthropic_api_key)
+        _anthropic_client = anthropic.Anthropic(api_key=settings.require_key("anthropic_api_key"))
     return _anthropic_client
 
 
 def _get_gemini() -> google_genai.Client:
     global _gemini_client
     if _gemini_client is None:
-        _gemini_client = google_genai.Client(api_key=settings.gemini_api_key)
+        _gemini_client = google_genai.Client(api_key=settings.require_key("gemini_api_key"))
     return _gemini_client
 
 

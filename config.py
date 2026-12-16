@@ -9,8 +9,9 @@ Multi-provider LLM routing:
 Reads from .env file or environment variables.
 """
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
 from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -21,9 +22,17 @@ class Settings(BaseSettings):
     )
 
     # ── API Keys ──────────────────────────────────────────────────────────────
-    anthropic_api_key: str
-    gemini_api_key: str
-    tavily_api_key: str
+    # Empty defaults let the app (and tests) import without keys; each key is
+    # checked with require_key() when its client is first built.
+    anthropic_api_key: str = ""
+    gemini_api_key: str = ""
+    tavily_api_key: str = ""
+
+    def require_key(self, name: str) -> str:
+        value = getattr(self, name)
+        if not value:
+            raise RuntimeError(f"{name.upper()} is not set. Add it to .env or the environment.")
+        return value
 
     # ── Per-task model routing ────────────────────────────────────────────────
     # Provider is inferred from model name prefix:

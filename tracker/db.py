@@ -10,8 +10,9 @@ Features:
 - All DB failures are logged — never crash the pipeline
 """
 
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import csv
@@ -19,13 +20,13 @@ import io
 from datetime import datetime, timezone
 from typing import Optional
 
-from sqlmodel import SQLModel, Session, create_engine, select, func
+from sqlmodel import Session, SQLModel, create_engine, select
 
-from tracker.models import Application
-from models.schemas import ParsedJob, FitScore, ApplicationStatus, Market
-from utils.validators import hash_text
-from utils.logger import get_logger
 from config import settings
+from models.schemas import ApplicationStatus, FitScore, Market, ParsedJob
+from tracker.models import Application
+from utils.logger import get_logger
+from utils.validators import hash_text
 
 logger = get_logger(__name__)
 

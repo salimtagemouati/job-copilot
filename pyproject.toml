@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [
-    { name = "Salim Tagougui", email = "salim@salimtag.tech" }
+    { name = "Salim Tagemouati" }
 ]
 keywords = ["ai", "job-search", "llm", "career", "rag", "anthropic", "gemini"]
 classifiers = [
@@ -50,9 +50,8 @@ dev = [
 job-copilot = "main:app"
 
 [project.urls]
-Homepage    = "https://salimtag.tech"
+Homepage    = "https://salimtagemouati.dev"
 Repository  = "https://github.com/salimtagemouati/job-copilot"
-Portfolio   = "https://salimtag.tech/#projects"
 
 [tool.setuptools.packages.find]
 include = ["api*", "cover_letter*", "cv_generator*", "ingestion*", "interview_prep*", "models*", "prompts", "scoring*", "skill_gap*", "tracker*", "utils*"]

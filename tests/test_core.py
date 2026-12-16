@@ -10,29 +10,37 @@ Tests that don't require LLM calls (pure logic):
 Run: PYTHONPATH=/path/to/job_copilot pytest tests/ -v
 """
 
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import pytest
 from datetime import datetime, timezone
 
+import pytest
+
 from models.schemas import (
-    ParsedJob, FitScore, SkillGap, TailoredCV, CoverLetter,
-    Market, Seniority, Verdict, ApplicationStatus,
+    ApplicationStatus,
+    CoverLetter,
+    FitScore,
+    Market,
+    ParsedJob,
+    Seniority,
+    SkillGap,
+    Verdict,
 )
 from scoring.market_filter import (
-    check_germany_eligibility,
     check_canada_eligibility,
-    run_market_filter,
+    check_germany_eligibility,
     get_germany_bonus_flags,
+    run_market_filter,
 )
-from utils.validators import hash_text, count_words
 from tests.fixtures.sample_jds import (
-    GERMANY_ENGLISH_JD, GERMANY_REJECTED_JD,
-    PARSED_JOB_MOROCCO, PARSED_JOB_GERMANY, PARSED_JOB_SENIOR,
+    GERMANY_REJECTED_JD,
+    PARSED_JOB_GERMANY,
+    PARSED_JOB_MOROCCO,
 )
-
+from utils.validators import count_words, hash_text
 
 # ── Schema tests ───────────────────────────────────────────────────────────────
 
@@ -296,7 +304,7 @@ class TestTracker:
         return job, score
 
     def test_track_and_retrieve(self):
-        from tracker.db import track_application, list_applications
+        from tracker.db import list_applications, track_application
         job, score = self._make_job_and_score("A")
         app = track_application(job, score, pdf_path="test.pdf")
         assert app is not None
@@ -335,7 +343,7 @@ class TestTracker:
         assert result is None
 
     def test_filter_by_market(self):
-        from tracker.db import track_application, list_applications
+        from tracker.db import list_applications, track_application
         job1, score1 = self._make_job_and_score("E1")
         job2 = ParsedJob(**{
             **PARSED_JOB_GERMANY,
@@ -358,7 +366,7 @@ class TestTracker:
         assert stats.get("total") == 0
 
     def test_stats_with_data(self):
-        from tracker.db import track_application, get_stats
+        from tracker.db import get_stats, track_application
         job, score = self._make_job_and_score("F")
         track_application(job, score)
         stats = get_stats()
@@ -367,7 +375,7 @@ class TestTracker:
         assert "morocco" in stats["by_market"]
 
     def test_export_csv_format(self):
-        from tracker.db import track_application, export_csv
+        from tracker.db import export_csv, track_application
         job, score = self._make_job_and_score("G")
         track_application(job, score)
         csv_data = export_csv()
@@ -375,7 +383,7 @@ class TestTracker:
         assert "TestCoG" in csv_data  # data row
 
     def test_duplicate_detection_helper(self):
-        from tracker.db import track_application, check_duplicate
+        from tracker.db import check_duplicate, track_application
         job, score = self._make_job_and_score("H")
         assert check_duplicate(job.raw_text) is None
         track_application(job, score)
@@ -384,7 +392,7 @@ class TestTracker:
         assert dup.company == "TestCoH"
 
     def test_delete_application(self):
-        from tracker.db import track_application, delete_application, get_application
+        from tracker.db import delete_application, get_application, track_application
         job, score = self._make_job_and_score("I")
         app = track_application(job, score)
         assert app is not None

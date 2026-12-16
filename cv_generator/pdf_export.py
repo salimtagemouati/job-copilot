@@ -5,18 +5,20 @@ Renders TailoredCV as HTML via Jinja2, converts to PDF with pdfkit.
 Falls back gracefully to saving HTML if wkhtmltopdf is not installed.
 """
 
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import shutil
-from uuid import uuid4
 from datetime import datetime
 from pathlib import Path
+from uuid import uuid4
+
 from jinja2 import Environment, FileSystemLoader
 
-from models.schemas import ParsedJob, TailoredCV
 from config import settings
+from models.schemas import ParsedJob, TailoredCV
 from utils.logger import get_logger
 
 logger = get_logger(__name__)

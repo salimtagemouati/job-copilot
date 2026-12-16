@@ -10,27 +10,25 @@ Usage:
   python main.py tracker export   # Export to CSV
 """
 
-import sys
 import os
+import sys
 
 # Ensure project root is on path regardless of how the script is invoked
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from pathlib import Path
 from typing import Optional
-from datetime import datetime
 
 import typer
-from rich.console import Console
-from rich.table import Table
-from rich.panel import Panel
-from rich.text import Text
 from rich import box
-from rich.prompt import Prompt, Confirm
+from rich.console import Console
+from rich.panel import Panel
+from rich.prompt import Confirm
 from rich.rule import Rule
+from rich.table import Table
+from rich.text import Text
 
-from models.schemas import Market, Verdict, ApplicationStatus
-from config import settings
+from models.schemas import Market, Verdict
 from tracker.db import init_db
 
 # ── App setup ─────────────────────────────────────────────────────────────────
@@ -81,7 +79,7 @@ def _print_score_panel(score, job) -> None:
     bar = _score_bar(score.score)
 
     content = Text()
-    content.append(f"  Verdict: ", style="bold")
+    content.append("  Verdict: ", style="bold")
     content.append(f"{score.verdict}\n", style=f"bold {verdict_color}")
     content.append(f"  Score:   {bar}\n\n")
 
@@ -300,7 +298,7 @@ def analyze(
         console.print(f"\n[dim]Step 2/5 — Market filter: {mkt.value} passes automatically[/dim]")
 
     # ── Step 3: Score ─────────────────────────────────────────────────────────
-    console.print(f"\n[bold cyan]Step 3/5 — Scoring fit...[/bold cyan]")
+    console.print("\n[bold cyan]Step 3/5 — Scoring fit...[/bold cyan]")
     try:
         from scoring.engine import score_fit
         score = score_fit(job)
@@ -310,7 +308,7 @@ def analyze(
         raise typer.Exit(1)
 
     # ── Step 4: Gap analysis (always runs) ───────────────────────────────────
-    console.print(f"\n[bold cyan]Step 4/5 — Analyzing skill gaps...[/bold cyan]")
+    console.print("\n[bold cyan]Step 4/5 — Analyzing skill gaps...[/bold cyan]")
     try:
         from skill_gap.analyzer import analyze_gaps
         gaps = analyze_gaps(job, score)
@@ -358,12 +356,12 @@ def analyze(
             f"\n[dim]Step 5/5 — Skipping document generation (verdict: {score.verdict})[/dim]"
         )
     elif no_docs:
-        console.print(f"\n[dim]Step 5/5 — Document generation skipped (--no-docs)[/dim]")
+        console.print("\n[dim]Step 5/5 — Document generation skipped (--no-docs)[/dim]")
 
     # ── Track ─────────────────────────────────────────────────────────────────
     if score.verdict in (Verdict.apply.value, Verdict.maybe.value) and not existing:
         should_track = yes or Confirm.ask(
-            f"\n[bold]Track this application in the database?[/bold]",
+            "\n[bold]Track this application in the database?[/bold]",
             default=True,
         )
         if should_track:
@@ -441,8 +439,8 @@ def search(
             if Confirm.ask(f"Run full analysis on result {i}?", default=True):
                 try:
                     from ingestion.parser import parse_job
-                    from scoring.market_filter import run_market_filter
                     from scoring.engine import score_fit
+                    from scoring.market_filter import run_market_filter
                     from skill_gap.analyzer import analyze_gaps
 
                     job = parse_job(raw_text)
@@ -645,7 +643,7 @@ def tracker_delete(
       python main.py tracker delete 5
     """
     init_db()
-    from tracker.db import get_application, delete_application
+    from tracker.db import delete_application, get_application
 
     app_record = get_application(app_id)
     if not app_record:
@@ -662,7 +660,7 @@ def tracker_delete(
     if delete_application(app_id):
         console.print(f"[green]✓ Deleted id={app_id}[/green]")
     else:
-        console.print(f"[red]✗ Delete failed.[/red]")
+        console.print("[red]✗ Delete failed.[/red]")
 
 
 # ── ENTRY POINT ────────────────────────────────────────────────────────────────

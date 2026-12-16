@@ -8,7 +8,7 @@ Key rule: Salim does not speak German — any German-language-required
 role must be caught here and rejected cleanly.
 """
 
-from models.schemas import ParsedJob, Market
+from models.schemas import Market, ParsedJob
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -182,7 +182,7 @@ def check_canada_eligibility(job: ParsedJob) -> tuple[bool, str]:
         logger.warning(f"[CanadaFilter] SKIP: {reason}")
         return False, reason
 
-    logger.info(f"[CanadaFilter] PASS: Work permit signal found.")
+    logger.info("[CanadaFilter] PASS: Work permit signal found.")
     return True, "Passed Canada filter — work permit sponsorship signal found."
 
 

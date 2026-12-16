@@ -7,8 +7,9 @@ Used for:
 3. Fetching JD from URL when user provides a link
 """
 
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from tavily import TavilyClient
@@ -27,7 +28,7 @@ def get_tavily() -> TavilyClient:
     """Returns shared Tavily client."""
     global _client
     if _client is None:
-        _client = TavilyClient(api_key=settings.tavily_api_key)
+        _client = TavilyClient(api_key=settings.require_key("tavily_api_key"))
     return _client
 
 

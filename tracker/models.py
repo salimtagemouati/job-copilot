@@ -6,13 +6,15 @@ Tracks every job Salim applies to or considers applying to.
 jd_hash (SHA256) is the dedup key — prevents logging the same JD twice.
 """
 
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from datetime import datetime, timezone
 from typing import Optional
-from sqlmodel import SQLModel, Field
+
+from sqlmodel import Field, SQLModel
 
 
 class Application(SQLModel, table=True):

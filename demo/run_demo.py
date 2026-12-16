@@ -10,24 +10,29 @@ Usage:
     python demo/run_demo.py --scenario senior   # shows Skip + gap analysis
 """
 
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import argparse
-from datetime import datetime, timezone
 
+from rich import box
 from rich.console import Console
 from rich.panel import Panel
+from rich.rule import Rule
 from rich.table import Table
 from rich.text import Text
-from rich.rule import Rule
-from rich import box
 
 from models.schemas import (
-    ParsedJob, FitScore, SkillGap, TailoredCV, CoverLetter,
-    InterviewPrep, CopilotResult,
-    Market, Seniority, Verdict,
+    CoverLetter,
+    FitScore,
+    InterviewPrep,
+    Market,
+    ParsedJob,
+    Seniority,
+    SkillGap,
+    Verdict,
 )
 
 console = Console()
@@ -357,7 +362,7 @@ def run_demo(scenario_key: str = "morocco") -> None:
     letter: CoverLetter    = s.get("cover_letter")
     prep: InterviewPrep    = s.get("interview_prep")
 
-    console.print(Rule(f"[bold cyan]AI Job Copilot — DEMO MODE[/bold cyan]"))
+    console.print(Rule("[bold cyan]AI Job Copilot — DEMO MODE[/bold cyan]"))
     console.print(f"[dim]Scenario: {s['label']}[/dim]\n")
 
     # ── Step 1: Parsed Job ────────────────────────────────────────────────────
@@ -380,7 +385,7 @@ def run_demo(scenario_key: str = "morocco") -> None:
     console.print(Rule("[bold]Step 2 — Fit Score[/bold]"))
     vc = _verdict_color(score.verdict)
     body = Text()
-    body.append(f"  Verdict  : ", style="bold")
+    body.append("  Verdict  : ", style="bold")
     body.append(f"{score.verdict}\n", style=f"bold {vc}")
     body.append(f"  Score    : {_score_bar(score.score)}\n\n")
     body.append("  Strengths:\n", style="bold green")

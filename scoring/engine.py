@@ -6,19 +6,21 @@ Strictly calibrated — no optimism bias.
 Includes anti-inflation validator that re-prompts if score seems inflated.
 """
 
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import json
 import re
 from pathlib import Path
+
 from jinja2 import Environment, FileSystemLoader
 
-from models.schemas import ParsedJob, FitScore, Verdict, Market
-from utils.llm import call_llm, LLMFailureException
-from utils.logger import get_logger
 from config import settings
+from models.schemas import FitScore, Market, ParsedJob, Verdict
+from utils.llm import call_llm
+from utils.logger import get_logger
 
 logger = get_logger(__name__)
 

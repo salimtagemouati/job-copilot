@@ -3,10 +3,11 @@ Shared Pydantic schemas for AI Job Copilot.
 All modules import from here. Never redefine locally.
 """
 
-from pydantic import BaseModel, Field, field_validator
-from typing import Optional
-from enum import Enum
 from datetime import datetime, timezone
+from enum import Enum
+from typing import Optional
+
+from pydantic import BaseModel, Field, field_validator
 
 
 class Seniority(str, Enum):

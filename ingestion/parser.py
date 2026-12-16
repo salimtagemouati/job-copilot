@@ -7,18 +7,20 @@ Secondary input: URL → Tavily fetch (when available).
 Handles: vague JDs, mixed-language JDs, missing salary, duplicate detection.
 """
 
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pathlib import Path
+
 from jinja2 import Environment, FileSystemLoader
 
-from models.schemas import ParsedJob, Market, Seniority
-from utils.llm import call_llm, call_llm_structured, LLMFailureException
-from utils.validators import hash_text
-from utils.logger import get_logger
 from config import settings
+from models.schemas import Market, ParsedJob, Seniority
+from utils.llm import call_llm
+from utils.logger import get_logger
+from utils.validators import hash_text
 
 logger = get_logger(__name__)
 
@@ -98,7 +100,8 @@ def parse_job(raw_text: str, source_url: str | None = None) -> ParsedJob:
     )
 
     # Call LLM and parse into a dict first (ParsedJob needs raw_text injected)
-    import json, re
+    import json
+    import re
 
     raw_response = call_llm(prompt, model=settings.model_parse_job, purpose="parse_job", max_tokens=2000)
 
@@ -187,7 +190,7 @@ if __name__ == "__main__":
     print("Parsing sample JD...")
     try:
         job = parse_job(sample_jd)
-        print(f"\n✅ Parsed job:")
+        print("\n✅ Parsed job:")
         print(f"  Company: {job.company}")
         print(f"  Role: {job.role}")
         print(f"  Market: {job.market}")

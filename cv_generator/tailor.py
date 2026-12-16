@@ -6,18 +6,20 @@ Never adds skills, tools, or projects that don't exist in Salim's profile.
 If a required skill is missing → flags it in ats_keywords as "MISSING: skill".
 """
 
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import json
 import re
 from pathlib import Path
+
 from jinja2 import Environment, FileSystemLoader
 
-from models.schemas import ParsedJob, TailoredCV
-from utils.llm import call_llm, LLMFailureException
 from config import settings
+from models.schemas import ParsedJob, TailoredCV
+from utils.llm import call_llm
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -134,7 +136,7 @@ if __name__ == "__main__":
     print("Tailoring CV...")
     try:
         cv = tailor_cv(test_job)
-        print(f"\n✅ CV tailored:")
+        print("\n✅ CV tailored:")
         print(f"  Summary: {cv.summary[:120]}...")
         print(f"  Projects: {[p.get('name') for p in cv.projects]}")
         print(f"  ATS keywords: {cv.ats_keywords[:8]}")

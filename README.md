@@ -2,7 +2,7 @@
 
 > **Apply to 10 roles intelligently, not 100 blindly.**
 
-A personal AI career assistant that turns a raw job description into a tailored CV, cover letter, and interview prep in under 60 seconds — for ~$0.03 per application.
+A personal AI career assistant that turns a raw job description into a tailored CV, cover letter, and interview prep in one pipeline run.
 
 Built by [Salim Tagemouati](https://salimtagemouati.dev) as a portfolio project and daily job search tool.
 
@@ -71,7 +71,7 @@ Different tasks have different quality requirements:
 | `cover_letter` | Claude Sonnet | Tone and precision matter — 150-250 word hard limit |
 | `interview_prep` | Gemini 2.5 Flash | High-volume Q&A — speed over perfection |
 
-**Result: ~80% cost reduction vs. Claude-only, with quality preserved on the tasks that decide whether you get the interview.**
+The aim is to keep the more expensive model for the steps whose quality decides the outcome.
 
 All model assignments live in `.env` — no code changes to switch providers.
 
@@ -91,21 +91,7 @@ The CV tailoring engine has a hard constraint: it can only reframe existing expe
 
 ## Cost
 
-Per full pipeline run (Apply verdict, all 6 steps):
-
-```
-parse_job       Gemini Flash    ~$0.0002
-score_fit       Claude Sonnet   ~$0.009
-analyze_gaps    Gemini Flash    ~$0.0003
-tailor_cv       Claude Sonnet   ~$0.015
-cover_letter    Claude Sonnet   ~$0.004
-interview_prep  Gemini Flash    ~$0.001
-─────────────────────────────────────────
-Total (Apply)                   ~$0.030
-Total (Skip)   (3 steps only)   ~$0.010
-```
-
-100 applications ≈ $2.50. Run `make cost` to see the full breakdown.
+Every LLM call logs its token usage and an estimated cost from the per-token prices in `config.py` (see `utils/logger.py`). There is no measured per-application figure yet.
 
 ---
 

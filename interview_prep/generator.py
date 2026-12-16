@@ -6,18 +6,20 @@ Red flags = the gaps the interviewer will probe hardest.
 Sample answers reference Salim's real projects ONLY.
 """
 
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import json
 import re
 from pathlib import Path
+
 from jinja2 import Environment, FileSystemLoader
 
-from models.schemas import ParsedJob, FitScore, InterviewPrep
-from utils.llm import call_llm, LLMFailureException
 from config import settings
+from models.schemas import FitScore, InterviewPrep, ParsedJob
+from utils.llm import call_llm
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
