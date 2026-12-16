@@ -4,37 +4,7 @@
 
 A personal AI career assistant that turns a raw job description into a tailored CV, cover letter, and interview prep in under 60 seconds — for ~$0.03 per application.
 
-## Live Demo
-
-```text
-Step 1/5 — Parsing job description...
-✓ OCP Group Digital | Junior AI/ML Engineer | Rabat, Morocco
-Step 2/5 — Market filter: morocco passes automatically
-Step 3/5 — Scoring fit...
-Verdict: Maybe
-Score: 62/100
-Strengths:
-  ✓ Strong alignment with core requirements: Python, FastAPI, LLM experience, Vector databases (FAISS), and REST API design
-  ✓ DocuMind project directly showcases RAG SaaS experience
-Gaps:
-  ✗ Limited cloud experience (AWS/GCP/Azure) and no certifications
-  ✗ No explicit experience with Docker mentioned in projects
-  ✗ No production ML deployment at scale
-Step 4/5 — Analyzing skill gaps...
-Missing skills:
-  • Docker
-  • Cloud Experience (AWS/GCP/Azure)
-  • Production ML Deployment
-Estimated effort: 3-4 weeks part-time
-Score impact: +10-15 points — would move verdict from Maybe to Strong Maybe/Hire
-Step 5/5 — Generating documents (Maybe)...
-✓ CV saved: outputs/pdfs/OCP_Group_Digital_Junior_AI_ML_Enginee_2026-04-17.pdf
-
-Summary: OCP Group Digital | Junior AI/ML Engineer | Maybe (62/100)
-CV: outputs/pdfs/OCP_Group_Digital_Junior_AI_ML_Enginee_2026-04-17.pdf
-```
-
-Built by [Salim Tagougui](https://salimtag.tech) as a production-grade portfolio project and daily job search tool.
+Built by [Salim Tagemouati](https://salimtagemouati.dev) as a portfolio project and daily job search tool.
 
 ---
 
@@ -143,7 +113,7 @@ Total (Skip)   (3 steps only)   ~$0.010
 
 ```bash
 # 1. Clone and install
-git clone https://github.com/salimtag/job-copilot
+git clone https://github.com/salimtagemouati/job-copilot
 cd job-copilot
 pip install -r requirements.txt
 
@@ -334,9 +304,8 @@ All tests run without API keys — they cover:
 
 ## Related projects
 
-- [DocuMind](https://salimtag.tech/#documind) — RAG SaaS: FastAPI, Gemini, FAISS, Supabase, Stripe
-- [BarberBook](https://salimtag.tech/#barberbook) — Mobile booking: React Native, FastAPI
-- [Forest Fire Prediction](https://salimtag.tech/#forestfire) — YOLOv8, GIS data, FastAPI
+- [DocuMind](https://github.com/salimtagemouati/documind): document Q&A with page citations, hybrid retrieval and a retrieval evaluator in CI
+- [Ink](https://github.com/salimtagemouati/ink): C++20 Transformer lab with handwritten autodiff
 
 ---
 
