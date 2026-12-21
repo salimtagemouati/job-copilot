@@ -212,7 +212,7 @@ job_copilot/
 │
 ├── cv_generator/
 │   ├── tailor.py              CV tailoring (reframes only real experience)
-│   ├── pdf_export.py          HTML → PDF via pdfkit
+│   ├── pdf_export.py          Local HTML and optional PDF export
 │   └── templates/             Jinja2 CV template
 │
 ├── cover_letter/
@@ -254,7 +254,7 @@ job_copilot/
 ## Tests
 
 ```bash
-make test       # 35 tests, no LLM calls required
+make test       # no LLM calls required
 make test-cov   # with coverage report
 ```
 
@@ -276,14 +276,21 @@ All tests run without API keys — they cover:
 | Output validation | Pydantic v2 | Catches LLM hallucinations at runtime |
 | API layer | FastAPI | Async, typed, OpenAPI docs free |
 | Database | SQLite + SQLModel | Zero config, portable |
-| PDF | pdfkit + wkhtmltopdf | Reliable HTML→PDF, no CSS pain |
+| PDF | Playwright (optional) | Print the local template with Chromium offline |
 | Templating | Jinja2 | Prompts AND HTML templates |
 | CLI | Typer | Typed, built on Click |
 | Config | pydantic-settings | .env → typed settings |
 
-**Not using:** LangChain (abstraction hides errors), WeasyPrint (CSS rendering pain), Playwright (fragile scraping), OpenAI (wrong provider).
+## CV export
 
----
+The default installation writes an escaped HTML file. For PDF output, install the optional renderer in the same environment.
+
+```sh
+pip install -e ".[pdf]"
+python -m playwright install chromium --only-shell
+```
+
+The renderer uses a fresh sandboxed Chromium process with page JavaScript and network access disabled. If Chromium is unavailable, the exporter returns the HTML path. Review the generated document before sharing. The header in [the template](cv_generator/templates/cv_template.html) uses my public profile.
 
 ## Related projects
 

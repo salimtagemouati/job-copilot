@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ cv.summary[:40] }} — CV</title>
 <style>
@@ -110,13 +111,12 @@
 
 <!-- ── HEADER ───────────────────────────────────────────── -->
 <div class="header">
-  <div class="name">Salim Tagougui</div>
+  <div class="name">Salim Tagemouati</div>
   <div class="contact">
-    Fes, Morocco &nbsp;|&nbsp;
-    <a href="mailto:salim@salimtag.tech">salim@salimtag.tech</a> &nbsp;|&nbsp;
-    <a href="https://salimtag.tech">salimtag.tech</a> &nbsp;|&nbsp;
-    <a href="https://github.com/salimtag">github.com/salimtag</a> &nbsp;|&nbsp;
-    <a href="https://linkedin.com/in/salimtag">linkedin.com/in/salimtag</a>
+    Fès, Morocco &nbsp;|&nbsp;
+    <a href="https://salimtagemouati.dev">salimtagemouati.dev</a> &nbsp;|&nbsp;
+    <a href="https://github.com/salimtagemouati">GitHub</a> &nbsp;|&nbsp;
+    <a href="https://www.linkedin.com/in/salim-tagemouati/">LinkedIn</a>
   </div>
 </div>
 
@@ -176,7 +176,7 @@
 {% if cv.skills %}
 <h2>Technical Skills</h2>
 <div class="skills-grid">
-  {{ cv.skills | join(' &nbsp;·&nbsp; ') }}
+  {{ cv.skills | join(' · ') }}
 </div>
 {% endif %}
 
